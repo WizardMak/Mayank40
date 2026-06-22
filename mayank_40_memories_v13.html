@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mayank's 40th Birthday Memories</title>
+  <style>
+    :root {
+      --deep-ocean: #0a4360;
+      --ocean: #0f6486;
+      --ocean-light: #1988ab;
+      --aqua: #76d0e7;
+      --mist: #d8f1fb;
+      --sand: #f7e7c6;
+      --cream: #fffaf2;
+      --text: rgba(255,250,242,.92);
+      --muted: rgba(255,250,242,.76);
+      --line: rgba(247,231,198,.22);
+      --panel: rgba(4,43,62,.56);
+      --shadow: 0 28px 80px rgba(0,0,0,.22);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--cream);
+      background:
+        radial-gradient(circle at top right, rgba(185,238,250,.18), transparent 24%),
+        radial-gradient(circle at bottom left, rgba(100,205,229,.16), transparent 24%),
+        linear-gradient(160deg, #0a5b7d 0%, #11759a 30%, #0d6a8e 62%, #0b4f70 100%);
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.06), transparent 20%, transparent 80%, rgba(255,255,255,.04)),
+        radial-gradient(circle at 15% 8%, rgba(255,255,255,.08), transparent 14%);
+      opacity: .9;
+    }
+
+    .wrap {
+      width: min(1180px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 24px 0 48px;
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, .88fr) minmax(460px, 1.12fr);
+      gap: 18px;
+      align-items: center;
+      padding: 26px 24px;
+      min-height: 585px;
+      overflow: hidden;
+      border-radius: 34px;
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: var(--shadow);
+      background:
+        radial-gradient(circle at 85% 14%, rgba(208,244,255,.16), transparent 16%),
+        linear-gradient(120deg, rgba(4,43,62,.76) 0%, rgba(8,86,116,.58) 48%, rgba(12,116,147,.34) 100%);
+      backdrop-filter: blur(6px);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,.04), transparent 22%),
+        linear-gradient(180deg, rgba(255,255,255,.03), transparent 24%, transparent 76%, rgba(255,255,255,.03));
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: "40";
+      position: absolute;
+      right: -16px;
+      top: -46px;
+      font-size: 205px;
+      font-weight: 900;
+      line-height: .86;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255,250,242,.14);
+      letter-spacing: -10px;
+      pointer-events: none;
+    }
+
+    .heroText {
+      position: relative;
+      z-index: 2;
+      padding: 8px 6px 8px 4px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      width: fit-content;
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.16);
+      color: var(--sand);
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      max-width: 480px;
+      font-size: clamp(50px, 7vw, 88px);
+      line-height: .88;
+      letter-spacing: -.07em;
+    }
+
+    .subtitle,
+    .bodycopy {
+      max-width: 520px;
+      margin: 0 0 12px;
+      line-height: 1.56;
+      color: var(--text);
+    }
+
+    .subtitle {
+      font-size: clamp(19px, 2.1vw, 25px);
+      color: var(--mist);
+    }
+
+    .bodycopy { font-size: 18px; }
+    .bodycopy strong { color: #fff1ca; }
+
+    .photoPanel {
+      position: relative;
+      height: 555px;
+      min-height: 555px;
+      align-self: stretch;
+      overflow: hidden;
+      border-radius: 28px;
+      background: transparent;
+    }
+
+    .photoPanel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background:
+        linear-gradient(90deg, rgba(10,86,116,1) 0%, rgba(10,86,116,.72) 10%, rgba(10,86,116,.18) 23%, rgba(10,86,116,0) 34%),
+        linear-gradient(180deg, rgba(212,244,255,.10) 0%, rgba(212,244,255,0) 18%),
+        linear-gradient(0deg, rgba(6,56,80,.56) 0%, rgba(6,56,80,.20) 16%, rgba(6,56,80,0) 34%);
+      pointer-events: none;
+    }
+
+    .photoPanel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      background: radial-gradient(circle at 78% 10%, rgba(255,255,255,.18), transparent 18%);
+      pointer-events: none;
+    }
+
+    .photoPanel img {
+      width: 112%;
+      height: 100%;
+      margin-left: -12%;
+      object-fit: cover;
+      object-position: center 44%;
+      display: block;
+      filter: saturate(1.03) brightness(1.02);
+      transform: scale(1.01);
+    }
+
+    .card {
+      margin-top: 22px;
+      padding: 30px;
+      border-radius: 30px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(6,49,69,.82), rgba(7,76,102,.78));
+      box-shadow: var(--shadow);
+    }
+
+    .sectionTitle {
+      margin: 0 0 10px;
+      color: #fff1c9;
+      font-size: 32px;
+      letter-spacing: -.04em;
+    }
+
+    .sectionIntro {
+      margin: 0 0 26px;
+      max-width: 920px;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 18px;
+    }
+
+    form { display: grid; gap: 20px; }
+    .grid2 { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #fff1c9;
+      font-weight: 800;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(3,24,36,.74);
+      color: var(--cream);
+      border-radius: 16px;
+      padding: 15px 16px;
+      font: inherit;
+      outline: none;
+    }
+
+    input::placeholder,
+    textarea::placeholder { color: rgba(255,250,242,.48); }
+
+    input:focus,
+    textarea:focus {
+      border-color: rgba(221,247,255,.68);
+      box-shadow: 0 0 0 4px rgba(118,208,231,.18);
+    }
+
+    textarea { min-height: 130px; resize: vertical; }
+
+    .uploadBox {
+      border: 1px dashed rgba(255,255,255,.24);
+      border-radius: 20px;
+      padding: 18px;
+      background: rgba(255,255,255,.04);
+    }
+
+    .help {
+      margin-top: 8px;
+      color: rgba(255,250,242,.64);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .actions {
+      display:flex;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #fff0c5, #def5ff 55%, #97ddee 100%);
+      color: #08405b;
+      padding: 15px 24px;
+      font-size: 17px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 14px 34px rgba(0,0,0,.22);
+    }
+
+    button:disabled { opacity: .6; cursor: not-allowed; }
+    .status { color: var(--muted); font-weight: 700; }
+    .error { display:none; color: #ffd0cb; font-weight: 800; }
+
+    .success {
+      display: none;
+      padding: 28px;
+      border-radius: 24px;
+      border: 1px solid rgba(118,208,231,.34);
+      background: rgba(118,208,231,.12);
+    }
+
+    .success h3 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      color: #e8fbff;
+    }
+
+    .success p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 18px;
+    }
+
+    .footer {
+      text-align:center;
+      margin-top: 24px;
+      color: rgba(255,250,242,.56);
+      font-size: 14px;
+    }
+
+    @media (max-width: 980px) {
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+      .photoPanel {
+        height: 530px;
+        min-height: 530px;
+      }
+      .grid2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .wrap {
+        width: min(100% - 18px, 1180px);
+      }
+      .hero,
+      .card {
+        padding: 20px;
+        border-radius: 22px;
+      }
+      h1 { font-size: 50px; }
+      .subtitle,
+      .bodycopy { font-size: 17px; }
+      .photoPanel {
+        height: 410px;
+        min-height: 410px;
+        border-radius: 18px;
+      }
+      .photoPanel img {
+        width: 112%;
+        margin-left: -12%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <div class="heroText">
+        <div class="eyebrow">A surprise for Mayank</div>
+        <h1>40 Years<br/>of Memories</h1>
+        <p class="subtitle">We are collecting birthday wishes, favourite photos and heartfelt video messages to create something special for Mayank’s 40th.</p>
+        <p class="bodycopy"><strong>Please share your favourite photo with Mayank, a short birthday video message, and a few words from the heart. Every contribution will help create a beautiful keepsake for him.</strong></p>
+      </div>
+      <div class="photoPanel" aria-label="Mayank ocean portrait">
+        <img src="./mayank-ocean-hero.png" alt="Mayank by the ocean" />
+      </div>
+    </section>
+
+    <section class="card" id="upload">
+      <div id="formWrap">
+        <h2 class="sectionTitle">Share your memory</h2>
+        <p class="sectionIntro">Please add your name, a birthday message, your favourite photo with Mayank, and a short video birthday message. These will be used to create a meaningful keepsake for his 40th.</p>
+        <form id="memoryForm">
+          <div class="grid2">
+            <div>
+              <label for="name">Your name</label>
+              <input id="name" name="name" required placeholder="Your name" />
+            </div>
+            <div>
+              <label for="relationship">Relationship</label>
+              <input id="relationship" name="relationship" placeholder="Family, friend, colleague etc." />
+            </div>
+          </div>
+
+          <div>
+            <label for="message">Birthday message</label>
+            <textarea id="message" name="message" required placeholder="Write your birthday message for Mayank..."></textarea>
+          </div>
+
+          <div>
+            <label for="memoryNote">Favourite memory or note <span style="font-weight:600;color:rgba(255,250,242,.55)">(optional)</span></label>
+            <textarea id="memoryNote" name="memoryNote" placeholder="Share a favourite memory, context behind the photo, or anything special you want included..."></textarea>
+          </div>
+
+          <div class="uploadBox">
+            <label for="photo">Favourite photo with Mayank</label>
+            <input id="photo" name="photo" type="file" accept="image/*" required />
+            <div class="help">Photos work best as JPG, PNG or HEIC exports. Please choose one favourite photo.</div>
+          </div>
+
+          <div class="uploadBox">
+            <label for="video">Birthday video message</label>
+            <input id="video" name="video" type="file" accept="video/*" required />
+            <div class="help">Recommended: keep video messages short. This form allows files up to 75MB, but shorter videos upload faster and are more reliable on mobile data.</div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" id="submitBtn">Submit memory</button>
+            <span class="status" id="statusText"></span>
+          </div>
+          <div class="error" id="errorText">Something went wrong. Please try again.</div>
+        </form>
+      </div>
+      <div class="success" id="successBox">
+        <h3>Thank you for sharing a memory.</h3>
+        <p>Your message has been received. It will help make Mayank’s 40th birthday even more meaningful and memorable.</p>
+      </div>
+    </section>
+
+    <div class="footer">Made with love for Mayank’s 40th birthday.</div>
+  </main>
+
+<script>
+  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz_7OQDQzOdGlnWv_QGxMn6zl7jzw73OSciC4Q-BjqKPE30uDc7CB8YRpYreqf2XyOn/exec";
+  const MAX_FILE_MB = 75;
+
+  const form = document.getElementById('memoryForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const statusText = document.getElementById('statusText');
+  const errorText = document.getElementById('errorText');
+  const successBox = document.getElementById('successBox');
+  const formWrap = document.getElementById('formWrap');
+
+  function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function buildMediaPayload(file) {
+    if (!file) return null;
+    if (file.size > MAX_FILE_MB * 1024 * 1024) {
+      throw new Error(`Please keep files under ${MAX_FILE_MB}MB.`);
+    }
+    const dataUrl = await fileToBase64(file);
+    return {
+      name: file.name,
+      type: file.type,
+      size: file.size,
+      dataUrl
+    };
+  }
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    errorText.style.display = 'none';
+    statusText.textContent = 'Uploading...';
+    submitBtn.disabled = true;
+
+    try {
+      const photoFile = document.getElementById('photo').files[0] || null;
+      const videoFile = document.getElementById('video').files[0] || null;
+
+      const payload = {
+        name: document.getElementById('name').value.trim(),
+        relationship: document.getElementById('relationship').value.trim(),
+        message: document.getElementById('message').value.trim(),
+        memoryNote: document.getElementById('memoryNote').value.trim(),
+        photo: await buildMediaPayload(photoFile),
+        video: await buildMediaPayload(videoFile)
+      };
+
+      const response = await fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+
+      const result = await response.json();
+      if (!result.ok) throw new Error(result.error || 'Upload failed');
+
+      form.reset();
+      formWrap.style.display = 'none';
+      successBox.style.display = 'block';
+      statusText.textContent = '';
+      window.scrollTo({ top: document.getElementById('upload').offsetTop - 10, behavior: 'smooth' });
+    } catch (error) {
+      console.error(error);
+      statusText.textContent = '';
+      errorText.textContent = error.message || 'Something went wrong. Please try again.';
+      errorText.style.display = 'block';
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
